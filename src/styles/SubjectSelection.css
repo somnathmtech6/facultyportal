@@ -1,0 +1,223 @@
+
+.subject-selection-page {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 24px;
+  color: #1e293b;
+}
+
+.selection-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.page-eyebrow {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.selection-page-header h1 {
+  margin: 7px 0;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.selection-page-header p,
+.selection-heading p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.draft-status,
+.selection-count {
+  padding: 8px 13px;
+  border-radius: 20px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.selection-section {
+  margin-bottom: 20px;
+  padding: 23px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.selection-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.selection-heading h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.faculty-info-grid,
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.subject-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.subject-field label {
+  color: #475569;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.subject-field input,
+.subject-field select,
+.selection-section textarea {
+  width: 100%;
+  padding: 12px;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid #dbe3ee;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+}
+
+.subject-field input:focus,
+.subject-field select:focus,
+.selection-section textarea:focus {
+  border-color: #3b82f6;
+  background: #fff;
+}
+
+.subject-field input[readonly] {
+  cursor: default;
+  background: #f1f5f9;
+}
+
+.offday-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.offday-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+  padding: 14px 18px;
+  border: 1px solid #dbe3ee;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.offday-option.selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.subject-empty {
+  margin: 18px 0 0;
+  padding: 12px;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.selection-section textarea {
+  resize: vertical;
+}
+
+.selection-message {
+  margin-bottom: 16px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 13px;
+}
+
+.selection-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-bottom: 30px;
+}
+
+.selection-actions button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.selection-clear {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.selection-submit {
+  color: #fff;
+  background: #2563eb;
+}
+
+.selection-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+  .subject-selection-page {
+    padding: 16px;
+  }
+
+  .faculty-info-grid,
+  .subject-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .selection-page-header {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .selection-page-header {
+    flex-direction: column;
+  }
+
+  .selection-section {
+    padding: 16px;
+  }
+
+  .selection-actions {
+    flex-direction: column-reverse;
+  }
+
+  .selection-actions button {
+    width: 100%;
+  }
+}
