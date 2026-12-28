@@ -1,0 +1,4 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[context.deploy-preview]
+  command = "npm ci --include=dev --no-audit --no-fund && npm run build"
