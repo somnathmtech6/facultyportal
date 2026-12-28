@@ -1,0 +1,5 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[context.deploy-preview]
+  # Draft CLI deploys run the build command directly from the checkout.
+  command = "npm ci --include=dev && npm run build"
