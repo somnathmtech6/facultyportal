@@ -1,0 +1,41 @@
+
+.faculty-footer {
+  width: 100%;
+  box-sizing: border-box;
+  background: #000;
+  color: #d1d5db;
+  border-radius: 12px;
+  padding: 22px 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+
+  text-align: center;
+  font-size: clamp(11px, 1.5vw, 18px);
+  line-height: 1.5;
+}
+
+.faculty-footer strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .faculty-footer {
+    padding: 12px 8px;
+    gap: 4px 7px;
+    font-size: 11px;
+    border-radius: 10px;
+  }
+
+  .footer-divider {
+    display: none;
+  }
+
+  .faculty-footer span {
+    overflow-wrap: anywhere;
+  }
+}
