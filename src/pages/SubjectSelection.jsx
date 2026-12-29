@@ -89,7 +89,7 @@ export default function SubjectSelection() {
             .select("id, semester_number, semester_name")
             .eq("academic_session_id", activeSession.id)
             .eq("is_visible", true)
-            .order("display_order");
+            .order("semester_number", { ascending: true });
 
         if (semesterError) throw semesterError;
 
@@ -164,7 +164,7 @@ export default function SubjectSelection() {
         const semesterById = new Map(
           semesters.map((semester) => [
             semester.id,
-            semester.semester_name
+            semester
           ])
         );
 
@@ -189,14 +189,17 @@ export default function SubjectSelection() {
             ?.trim()
             .toLowerCase();
 
-          const semesterName = semesterById.get(
+          const semester = semesterById.get(
             semesterSession.semester_id
           );
 
+          if (!semester) return;
+
           const option = {
             ...subject,
-            semesterName,
-            label: `${subject.subject_code} - ${subject.subject_name} (${semesterName})`
+            semesterName: semester.semester_name,
+            semesterNumber: Number(semester.semester_number),
+            label: `${subject.subject_code} - ${subject.subject_name} (${semester.semester_name})`
           };
 
           if (sessionType === "theory") {
@@ -209,14 +212,24 @@ export default function SubjectSelection() {
           }
         });
 
+        // 6. Sort subjects semester-wise
+        const sortBySemester = (a, b) =>
+          a.semesterNumber - b.semesterNumber;
+
+        const sortedTheory = [...theory].sort(sortBySemester);
+        const sortedPractical = [...practical].sort(sortBySemester);
+
         if (!mounted) return;
 
-        setTheorySubjects(theory);
-        setPracticalSubjects(practical);
+        setTheorySubjects(sortedTheory);
+        setPracticalSubjects(sortedPractical);
 
-        if (theory.length < 3 || practical.length < 3) {
+        if (
+          sortedTheory.length < 3 ||
+          sortedPractical.length < 3
+        ) {
           setError(
-            `Not enough subjects available. Found ${theory.length} theory and ${practical.length} practical subjects.`
+            `Not enough subjects available. Found ${sortedTheory.length} theory and ${sortedPractical.length} practical subjects.`
           );
         }
 
@@ -598,8 +611,7 @@ export default function SubjectSelection() {
               <h2>Theory Subjects</h2>
 
               <p>
-                Select exactly three different theory subjects across Semester 1
-                and Semester 3.
+                Select exactly three different theory subjects across Semester 2, 4, 6 and 8.
               </p>
             </div>
 
@@ -666,8 +678,7 @@ export default function SubjectSelection() {
               <h2>Practical / Lab Subjects</h2>
 
               <p>
-                Select exactly three different practical/lab subjects across
-                Semester 1 and Semester 3.
+                Select exactly three different practical/lab subjects across Semester 2, 4, 6 and 8.
               </p>
             </div>
 
